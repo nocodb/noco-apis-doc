@@ -31559,6 +31559,10 @@
             "description": "The order of the workflow in the list",
             "type": "number"
           },
+          "draft_revision": {
+            "description": "Revision of the draft; send it back on a draft save to be refused (409) if it changed since",
+            "type": "number"
+          },
           "fk_automation_section_id": {
             "description": "ID of the automation folder this workflow is grouped under, if any",
             "type": "string",
