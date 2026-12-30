@@ -11804,6 +11804,14 @@
               "type": "string"
             },
             "in": "query",
+            "name": "before",
+            "description": "Also places the row right before this row ID, as one undo step. Empty places it last."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
             "name": "typecast",
             "description": "When 'true', backend auto-casts incoming values (e.g. creates missing select options) instead of rejecting them."
           }
@@ -13123,6 +13131,14 @@
             "description": "Used for multiple filter queries"
           },
           {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "before",
+            "description": "Also places the row right before this row ID, as one undo step. Empty places it last."
+          },
+          {
             "$ref": "#/components/parameters/xc-auth"
           }
         ],
@@ -13167,6 +13183,14 @@
         ],
         "description": "Delete a new nested relations row",
         "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "before",
+            "description": "Also places the row right before this row ID, as one undo step. Empty places it last."
+          },
           {
             "$ref": "#/components/parameters/xc-auth"
           }
@@ -13390,6 +13414,200 @@
                       "count": 25
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/public/shared-view/{sharedViewUuid}/sub-rows": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string",
+            "example": "24a6d0bb-e45d-4b1a-bfef-f492d870de9f"
+          },
+          "name": "sharedViewUuid",
+          "in": "path",
+          "required": true,
+          "description": "Shared View UUID"
+        },
+        {
+          "schema": {
+            "type": "string"
+          },
+          "in": "header",
+          "name": "xc-password",
+          "description": "Shared view password"
+        }
+      ],
+      "get": {
+        "summary": "Read Shared View Sub-rows",
+        "operationId": "public-sub-rows-read",
+        "description": "Sub-rows of the shared view's table, kept to the view's rows and fields: the nested tree page (mode `tree`), the parent path of rows (`ancestors`), their live sub-row counts (`counts`) or their sub-row progress (`progress`). Ancestors, counts and progress return an object keyed by row id.",
+        "tags": [
+          "Public"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": ["tree", "ancestors", "counts", "progress"]
+            },
+            "in": "query",
+            "name": "mode",
+            "description": "What to read; `tree` when omitted"
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "in": "query",
+            "name": "ids",
+            "description": "Row ids, for ancestors, counts and progress"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "columnId",
+            "description": "Progress: the field whose values mark a sub-row done"
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "in": "query",
+            "name": "doneValues",
+            "description": "Progress: the values that count as done"
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "in": "query",
+            "name": "sumColumnIds",
+            "description": "Progress: fields to sum over the sub-rows"
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query",
+            "name": "offset"
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query",
+            "name": "limit"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "filterArrJson",
+            "description": "Viewer filters, as JSON"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sortArrJson",
+            "description": "Viewer sorts, as JSON"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "search"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": ["all", "top", "sub"]
+            },
+            "in": "query",
+            "name": "scope",
+            "description": "Tree: every level, top-level rows only, or sub-rows only"
+          },
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "in": "query",
+            "name": "includeDescendants",
+            "description": "Tree: show the sub-rows of matching rows"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "collapsed",
+            "description": "Tree: JSON array of collapsed row ids"
+          },
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "in": "query",
+            "name": "collapsedAll",
+            "description": "Tree: every row collapsed but those in `expanded`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "expanded",
+            "description": "Tree: JSON array of expanded row ids, with `collapsedAll`"
+          },
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "in": "query",
+            "name": "countOnly",
+            "description": "Tree: only the page info (rows shown and rows matched)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
                 }
               }
             }
@@ -22888,7 +23106,8 @@
               "Meta",
               "Colour",
               "UUID",
-              "Deleted"
+              "Deleted",
+              "ParentId"
             ],
             "type": "string"
           },
@@ -23273,6 +23492,7 @@
                   "ge",
                   "gt",
                   "gte",
+                  "haschildren",
                   "ieq",
                   "in",
                   "is",
@@ -23288,6 +23508,7 @@
                   "neq",
                   "nieq",
                   "nlike",
+                  "nochildren",
                   "not",
                   "notblank",
                   "notchecked",
@@ -23664,6 +23885,7 @@
                   "ge",
                   "gt",
                   "gte",
+                  "haschildren",
                   "ieq",
                   "in",
                   "is",
@@ -23679,6 +23901,7 @@
                   "neq",
                   "nieq",
                   "nlike",
+                  "nochildren",
                   "not",
                   "notblank",
                   "notchecked",
@@ -27217,6 +27440,7 @@
               "AI",
               "Order",
               "Deleted",
+              "ParentId",
               "Meta",
               "Colour",
               "UUID"
