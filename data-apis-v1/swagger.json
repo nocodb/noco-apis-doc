@@ -25712,6 +25712,15 @@
             "$ref": "#/components/schemas/StringOrNull",
             "description": "Hook Response"
           },
+          "status": {
+            "type": "string",
+            "description": "Outcome of the call. `pending` while a script is waiting or running. Absent on older logs.",
+            "enum": [
+              "pending",
+              "success",
+              "error"
+            ]
+          },
           "test_call": {
             "$ref": "#/components/schemas/Bool",
             "description": "Is this testing hook call?"
