@@ -23955,6 +23955,30 @@
           "expires_at": {
             "$ref": "#/components/schemas/StringOrNull",
             "description": "Form expiration date. After this date, the form will no longer accept submissions."
+          },
+          "response_count": {
+            "type": "integer",
+            "description": "Submissions counted against the response limit (meta.response_limit) since the last reset"
+          },
+          "response_count_reset_at": {
+            "$ref": "#/components/schemas/StringOrNull",
+            "description": "When the response count was last reset"
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/StringOrNull",
+            "description": "When the form view was created"
+          },
+          "has_response_limit": {
+            "type": "boolean",
+            "description": "Shared form meta only: the form has a response limit (its value is not sent)"
+          },
+          "is_limit_reached": {
+            "type": "boolean",
+            "description": "Shared form meta only: the form has reached its response limit"
+          },
+          "responses_left": {
+            "type": ["integer", "null"],
+            "description": "Shared form meta only: responses left before the limit, when the form shows it"
           }
         },
         "x-stoplight": {
@@ -24059,6 +24083,10 @@
           "expires_at": {
             "$ref": "#/components/schemas/StringOrNull",
             "description": "Form expiration date. After this date, the form will no longer accept submissions."
+          },
+          "reset_response_count": {
+            "type": "boolean",
+            "description": "Set the response count back to 0"
           }
         },
         "x-stoplight": {
